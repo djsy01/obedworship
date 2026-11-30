@@ -11,7 +11,7 @@
 | 🎯 목표        | OBED Worship 홍보 및 정보 제공 웹사이트                |
 | 🧑‍🤝‍🧑 대상 사용자 | OBED Worship에 관심있는 모든 사람 (청소년, 청년, 장년) |
 | 📅 개발 기간   | 2025.11 ~ 진행 중                                      |
-| 🚀 배포        | 예정                                                   |
+| 🚀 배포        | 운영 중 — [obedworship.inho.pe.kr](https://obedworship.inho.pe.kr) |
 
 ---
 
@@ -45,12 +45,9 @@
   - `admin` = 콘텐츠 및 회원 권한 관리, `operator` = 콘텐츠 관리
   - `user` = 일반 권한
 
-> **관리자로 접속하려면**: 백엔드 인증이 아직 구현 전이라(`client/src/composables/useAuth.ts`), `/login` 페이지에서 아래 Mock 계정으로 로그인하면 관리자 권한(`isAdmin`)이 부여됩니다.
+> **인증**: 운영 환경은 `server/`의 JWT 인증을 사용합니다. 권한 변경은 admin이 관리 화면(`PATCH /admin/users/:id/role`)에서 하며, admin 권한은 변경할 수 없습니다.
 >
-> - `admin@obed.com` / `admin123` → admin
-> - `operator@obed.com` / `operator123` → operator (콘텐츠 관리)
->
-> 로그인 후 Vision/Home 등 각 페이지에 "관리자 모드 ON" 같은 버튼이 나타나면서 편집 기능이 열립니다.
+> **로컬 개발 전용 Mock 로그인**: `npm run dev`(Vite 개발 모드)에서만 `admin@obed.com`, `operator@obed.com` Mock 계정이 동작합니다(`client/src/composables/auth-session.ts`). 프로덕션 빌드에서는 비활성화되며 운영 DB에는 해당 계정이 없습니다.
 
 ### ⚙️ 관리자 기능
 
@@ -59,6 +56,7 @@
 - 악보 추가/수정/삭제
 - Q&A 답변 작성 및 수정
 - 멤버 관리 (추가/수정/삭제)
+- 회원 권한 관리 (user ↔ operator, admin 전용)
 - 자산 관리 (로고, 홈 이미지, 음악 등)
 
 ### 🎨 UI/UX
@@ -78,9 +76,12 @@
 | 항목 | 기술 |
 | --- | --- |
 | [Front-End](./client/README.md) | Vue 3 + TypeScript + Vite |
-| Back-End | Node.js + Express (`server/`, 운영 백엔드) |
+| [Back-End](./server/README.md) | Node.js + Express (`server/`, 운영 백엔드) |
 | [Database](./docs/ORACLE_DEPLOYMENT.md) | MySQL (Oracle Cloud 자체 호스팅) |
 | Storage | DB `files` 테이블 (2026-08-13부터, 디스크/GCS에서 전환) |
+| Hosting | 프론트 Vercel, API Oracle Cloud (PM2 + Nginx + Let's Encrypt) |
+| CI | GitHub Actions — 빌드, 60줄 제한, Vue 타입, MySQL 권한 테스트 |
+| [API 명세](./api/README.md) | 도메인별 엔드포인트 문서 |
 | [Plans](./docs/plans.md) | 월별 개발 계획 |
 
 ### ⚠️ 백엔드 관련 참고사항
@@ -97,6 +98,7 @@
 
 ```text
 obedworship/
+├── api/              # API 명세 (도메인별 .md)
 ├── client/           # 프론트엔드 (Vue 3 + TypeScript)
 │   ├── src/
 │   │   ├── api/          # API 클라이언트
@@ -109,10 +111,16 @@ obedworship/
 │   │   └── views/        # 페이지 컴포넌트
 │   └── README.md
 │
+├── server/           # 운영 백엔드 (Express)
+│   ├── app.js        # 라우트 마운트
+│   ├── routes/       # 도메인별 핸들러
+│   └── config/db.js  # MySQL 풀
+│
 ├── database/         # 데이터베이스 문서
 │   ├── database.md   # DB 전체 설명
 │   ├── MySQL.md      # MySQL 테이블 상세
-│   └── Redis.md      # Redis 구조 (인증용)
+│   ├── Redis.md      # Redis 구조 (인증용)
+│   └── migrations/   # 운영 DB 변경 SQL
 │
 ├── docs/             # 개발 계획 및 문서
 │   ├── plans.md
@@ -121,6 +129,7 @@ obedworship/
 │   ├── 26.01_plan.md
 │   └── ...
 │
+├── scripts/check.mjs # npm test (빌드·줄 수·타입 검사)
 └── README.md         # 프로젝트 메인 문서
 ```
 
@@ -132,7 +141,7 @@ obedworship/
 
 ```bash
 cd client
-npm install
+npm ci
 npm run dev
 ```
 
@@ -144,7 +153,15 @@ npm ci
 npm start
 ```
 
-> `server/.env`에 DB 접속 정보(`DB_HOST`, `DB_USER`, `DB_PASS`, `DB_NAME`, `DB_PORT`)를 오라클 DB 기준으로 맞춰야 합니다. `.env`는 git에 커밋되지 않습니다.
+> `server/.env`에 `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASS`, `DB_NAME`, `JWT_SECRET`, `CORS_ORIGIN`, `PORT`, `RESEND_API_KEY`, `EMAIL_FROM`을 설정합니다. `.env`는 git에 커밋되지 않습니다.
+
+### 검사
+
+```bash
+npm --prefix client ci
+npm test                  # 빌드, 변경 파일 60줄 제한, Vue 타입 검사
+npm --prefix server test  # 권한·파일 테스트 (MySQL 통합 테스트는 OBED_TEST_DB_PORT 필요)
+```
 
 #### (참고) test-server — 인호 개인 테스트용, 배포 대상 아님
 
@@ -201,7 +218,7 @@ npm run start:dev
 - [x] 탭 가시성 로직 (영상/사진/악보 조건부 표시)
 - [x] 마이페이지 UI
 - [x] 집회 신청 UI
-- [x] 테스트용 Mock 인증 시스템
+- [x] 개발 모드 전용 Mock 인증
 
 ### ✅ 데이터베이스 완료 (인호 담당)
 
@@ -211,16 +228,25 @@ npm run start:dev
 - [x] Oracle Cloud 자체 호스팅 MySQL 환경 구축 (Railway에서 이전)
 - [x] 업로드 파일 DB 저장 구조 설계 및 실물 파일 마이그레이션
 
-### 🚧 백엔드 진행 중 (승훈 담당)
+### ✅ 백엔드 완료 (승훈 담당)
 
 - [x] `server/`(Express) 라우터 구현 (auth, members, assets, worship 등 전체 도메인)
-- [x] JWT 기반 인증 라우터 작성 (`server/routes/auth.js`)
-- [ ] 프론트엔드 API 연동 확인
-- [ ] Oracle DB(`obedworship`) 연결 설정 (`server/.env` 갱신 필요)
+- [x] JWT 기반 인증, admin/operator 권한 분리 및 회원 권한 관리
+- [x] 프론트엔드 API 연동
+- [x] Oracle DB(`obedworship`) 연결 및 업로드 파일 DB 저장(`/files/:id`)
 
-### 📝 예정
+### ✅ 배포 (2026-11-27 기준 `master` #27 반영)
 
-- [ ] 프로덕션 배포
+- [x] 프론트엔드 Vercel 배포 ([obedworship.inho.pe.kr](https://obedworship.inho.pe.kr))
+- [x] API 서버 Oracle Cloud 배포 (PM2 `obed-server`, Nginx HTTPS 리버스 프록시)
+- [x] 운영 DB `users.role` operator 마이그레이션 적용 (`database/migrations/2026-11-27_add_operator_role.sql`)
+- [x] GitHub Actions CI (PR·push마다 빌드, 줄 수, 타입, MySQL 권한 테스트)
+
+### 📝 다음 작업
+
+- [ ] `/admin/users` API 명세 추가
+- [ ] `server/.env.example` 추가
+- [ ] 배포·롤백 절차 문서화
 
 ---
 
@@ -231,7 +257,7 @@ npm run start:dev
 - `client/` - 프론트엔드 전체 코드
 - `database/` - 데이터베이스 스키마 설계
 - `docs/` - 개발 문서 및 계획
-- Google Cloud Storage 설정
+- 인프라 (Oracle Cloud, Vercel)
 
 ### 승훈 담당 영역
 
@@ -241,14 +267,15 @@ npm run start:dev
 ### 공유 리소스
 
 - `database/MySQL.md` - 테이블 스키마 (참고용)
-- `client/src/api/` - 프론트엔드가 필요로 하는 API 엔드포인트 정의
-- `docs/GOOGLE_CLOUD_STORAGE.md` - 파일 저장소 설정 가이드
+- `client/src/api/` - 프론트엔드 API 호출부
+- `api/*.md` - 엔드포인트 명세 (운영 동작은 `server/routes/` 기준으로 확인)
 
-### 백엔드 개발 시 참고사항
+### 작업 규칙
 
-- ORM 선택 자유 (Prisma, TypeORM, Sequelize, 또는 raw SQL)
-- `client/src/api/*.ts` 파일에 필요한 API 엔드포인트 명세 있음
-- 각 API 파일 상단에 필요한 엔드포인트 목록 주석으로 정리됨
+- `dev`에서 작업 브랜치 → PR → `dev` → 릴리스 PR → `master`
+- 커밋 접두사 `feat:` / `fix:` / `docs:` + 한국어 요약
+- 새로 만들거나 수정한 코드 파일은 60줄 이하, 변경 후 `npm test` 실행 (자세한 내용은 [AGENTS.md](./AGENTS.md))
+- 운영 DB 스키마 변경은 `database/migrations/`에 SQL로 남기고 서버 배포 전에 적용
 
 ---
 
