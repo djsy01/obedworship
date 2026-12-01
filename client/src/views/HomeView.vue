@@ -12,7 +12,9 @@ onMounted(async () => {
   try {
     const response = await assetApi.getByKey("home_team_photo");
     if (response.data.file_url) teamPhoto.value = toAbsoluteFileUrl(response.data.file_url);
-  } catch {}
+  } catch {
+    return;
+  }
 });
 </script>
 
