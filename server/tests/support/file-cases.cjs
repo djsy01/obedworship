@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const { svg, png, pdf, savedFile, publish, multipart } = require('./file-fixtures.cjs');
+const { svg, png, savedFile, publish, multipart } = require('./file-fixtures.cjs');
 const caching = require('./file-caching.cjs');
 const scoreFiles = require('./score-files.cjs');
 

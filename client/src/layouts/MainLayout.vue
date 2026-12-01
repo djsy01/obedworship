@@ -17,7 +17,14 @@ const showMobileMenu = ref(false);
 const lockScroll = () => { document.body.style.overflow = 'hidden'; document.body.style.position = 'fixed'; document.body.style.width = '100%'; };
 const unlockScroll = () => { document.body.style.overflow = ''; document.body.style.position = ''; document.body.style.width = ''; };
 
-const toggleMobileMenu = () => { showMobileMenu.value ? closeMobileMenu() : (showMobileMenu.value = true, lockScroll()); };
+const toggleMobileMenu = () => {
+  if (showMobileMenu.value) {
+    closeMobileMenu();
+    return;
+  }
+  showMobileMenu.value = true;
+  lockScroll();
+};
 const closeMobileMenu = () => { showMobileMenu.value = false; unlockScroll(); };
 
 const handleMobileLogout = () => {
