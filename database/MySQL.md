@@ -27,6 +27,8 @@ CREATE TABLE worship_logs (
   worship_team VARCHAR(100) NOT NULL,
   guest VARCHAR(100) DEFAULT NULL,
   description TEXT NOT NULL,
+  scripture_ref VARCHAR(100) NULL,
+  scripture_text TEXT NULL,
   comments TEXT DEFAULT NULL,
   entry_time VARCHAR(50) DEFAULT NULL,
   start_time VARCHAR(50) DEFAULT NULL,

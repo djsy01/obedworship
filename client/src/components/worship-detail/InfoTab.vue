@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { Worship } from "@/api/worship";
 import PosterSection from "./sections/PosterSection.vue";
+import ScriptureSection from "./sections/ScriptureSection.vue";
 import TimeSection from "./sections/TimeSection.vue";
 import VideoSection from "./sections/VideoSection.vue";
 import LocationSection from "./sections/LocationSection.vue";
@@ -20,6 +21,7 @@ const emit = defineEmits<{
       @remove-poster="emit('remove-poster')"
       @open-fullscreen="emit('open-poster-fullscreen')"
     />
+    <ScriptureSection v-model="editForm.scripture" :worship="worship" :edit-mode="editMode" />
 
     <div v-if="worship.comments || editMode" class="info-section">
       <h2 class="section-subtitle">🙏 예배 안내</h2>

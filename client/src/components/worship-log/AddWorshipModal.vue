@@ -1,22 +1,17 @@
 <script setup lang="ts">
 import { ref, watch } from "vue";
-
 defineProps<{ show: boolean; loading: boolean }>();
 const emit = defineEmits<{ close: []; submit: [data: Record<string, unknown>] }>();
 
-const form = ref({
+const initialForm = () => ({
   date: "", year: new Date().getFullYear(), title: "",
   preacher: "", worship_team: "OBED Worship", guest: "", description: "",
 });
-
+const form = ref(initialForm());
 watch(() => form.value.date, (date) => {
   if (date) form.value.year = parseInt(date.split("-")[0]);
 });
-
-const reset = () => {
-  form.value = { date: "", year: new Date().getFullYear(), title: "", preacher: "", worship_team: "OBED Worship", guest: "", description: "" };
-};
-
+const reset = () => { form.value = initialForm(); };
 const handleSubmit = () => {
   if (!form.value.title || !form.value.date || !form.value.preacher || !form.value.description) {
     alert("필수 항목을 입력해주세요"); return;
@@ -24,7 +19,6 @@ const handleSubmit = () => {
   emit("submit", { ...form.value });
   reset();
 };
-
 const handleClose = () => { reset(); emit("close"); };
 </script>
 
@@ -53,8 +47,8 @@ const handleClose = () => { reset(); emit("close"); };
         <input v-model="form.guest" type="text" placeholder="예: 찬양사역자 오은" />
       </label>
       <label class="field field--full">
-        <span class="field-label">집회 설명</span>
-        <textarea v-model="form.description" rows="3" placeholder="집회에 대한 간단한 설명을 입력하세요" required></textarea>
+        <span class="field-label">설교 주제</span>
+        <textarea v-model="form.description" rows="3" placeholder="설교 주제를 입력하세요" required></textarea>
       </label>
       <div class="form-actions">
         <button class="btn" type="button" @click="handleClose">취소</button>

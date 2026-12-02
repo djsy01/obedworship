@@ -1,19 +1,10 @@
 const router = require('express').Router();
-const { rows, one, insert, update, transaction, error } = require('../utils/sql');
+const { rows, one, insert, update, transaction } = require('../utils/sql');
 const { worship_logs: columns } = require('../utils/fields');
 const { includeSongs, replaceSongs } = require('../utils/worship-songs');
+const { payload } = require('../utils/worship-payload');
 const byId = 'SELECT * FROM worship_logs WHERE id = ?';
 
-function payload(input = {}) {
-    const { opening_songs, celebration_songs, ...fields } = input;
-    if (Object.hasOwn(fields, 'excluded_songs')) {
-        if (!Array.isArray(fields.excluded_songs) || fields.excluded_songs.some(song => typeof song !== 'string')) {
-            throw error(400, '제외할 곡 목록을 확인해주세요.');
-        }
-        fields.excluded_songs = JSON.stringify(fields.excluded_songs);
-    }
-    return { fields, lists: { opening: opening_songs, celebration: celebration_songs } };
-}
 async function getWorship(id) {
     const [worship] = await includeSongs([await one(byId, [id])]);
     return worship;
