@@ -23,8 +23,9 @@ const { logo, loading, worship, upcoming } = useTreeContent();
 
       <nav class="tree-socials" aria-label="OBED worship 링크">
         <RouterLink to="/" aria-label="홈페이지">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-            <path d="M3 10.5 12 3l9 7.5M5.5 9v11h4v-6h5v6h4V9" stroke-linejoin="round" stroke-linecap="round" />
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect width="24" height="24" rx="6" fill="#7F5AF0" />
+            <path d="M12 5.5 5 11.2V19h4.6v-4.4h4.8V19H19v-7.8z" fill="#fff" />
           </svg>
         </RouterLink>
         <a href="https://www.instagram.com/obed_worship/" target="_blank" rel="noopener" aria-label="Instagram">
