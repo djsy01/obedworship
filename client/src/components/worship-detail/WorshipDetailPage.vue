@@ -8,7 +8,7 @@ import WorshipDetailModals from "./WorshipDetailModals.vue";
 const props = defineProps<{ id: number }>();
 const detail = useWorshipDetail(props.id);
 const { worship, editor } = detail;
-const { form, editing } = editor;
+const { form, editing, saveError } = editor;
 </script>
 
 <template>
@@ -20,6 +20,7 @@ const { form, editing } = editor;
           {{ editing ? "💾 저장하기" : "✏️ 편집 모드" }}
         </button>
       </div>
+      <p v-if="saveError" class="worship-save-error" role="alert">{{ saveError }}</p>
       <div v-if="worship" class="detail-container">
         <WorshipHero :worship="worship" :edit-mode="isAdmin && editing" :edit-form="form" />
         <WorshipDetailTabs :worship="worship" :detail="detail" />

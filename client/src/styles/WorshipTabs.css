@@ -26,3 +26,32 @@
 .score-preview-button {
   margin-bottom: 0.75rem;
 }
+
+.scripture-section blockquote {
+  margin: 0;
+  font-family: "Noto Serif KR", serif;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.scripture-section blockquote p {
+  margin: 0;
+}
+
+.verse-no {
+  margin-inline-end: 0.4em;
+  color: var(--ow-text-muted);
+  font-size: 0.72em;
+}
+
+.scripture-reference {
+  margin: 0.65rem 0 0;
+  color: var(--ow-text-muted);
+  font-size: 0.875rem;
+}
+
+.worship-save-error {
+  margin: 0 0 1rem;
+  color: var(--ow-danger, #b42318);
+  font-weight: 600;
+}
