@@ -21,7 +21,7 @@ const verses = computed(() => (props.worship.scripture_text || "").split("\n").m
       <h2 class="section-subtitle">주제 말씀</h2>
       <blockquote>
         <p v-for="verse in verses" :key="verse.number || verse.content">
-          <sup v-if="verse.number" class="verse-no">{{ verse.number }}</sup>{{ verse.content }}
+          <span v-if="verse.number" class="verse-no">{{ verse.number }}</span><span>{{ verse.content }}</span>
         </p>
       </blockquote>
       <p v-if="worship.scripture_ref" class="scripture-reference">{{ worship.scripture_ref }}</p>

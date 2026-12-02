@@ -29,19 +29,22 @@
 
 .scripture-section blockquote {
   margin: 0;
-  font-family: "Noto Serif KR", serif;
   font-size: 1.05rem;
   line-height: 1.7;
 }
 
 .scripture-section blockquote p {
+  display: flex;
+  gap: 0.5em;
   margin: 0;
 }
 
 .verse-no {
-  margin-inline-end: 0.4em;
+  flex: none;
+  min-width: 1.2em;
   color: var(--ow-text-muted);
-  font-size: 0.72em;
+  font-weight: 600;
+  text-align: right;
 }
 
 .scripture-reference {
