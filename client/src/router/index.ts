@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory, RouteRecordRaw } from 'vue-router';
 import HomeView from '@/views/HomeView.vue';
+import TreeView from '@/views/TreeView.vue';
 import VisionView from '@/views/VisionView.vue';
 import WorshipLogView from '@/views/WorshipLogView.vue';
 import WorshipDetailView from '@/views/WorshipDetailView.vue';
@@ -16,9 +17,9 @@ import ResetPassword from '@/components/Reset-Password.vue';
 import { watch } from 'vue';
 import { checkSession } from '@/composables/auth-session';
 import { isAdmin, sessionExpired, sessionToken } from '@/composables/session';
-
 const routes: RouteRecordRaw[] = [
     { path: '/', name: 'home', component: HomeView },
+    { path: '/tree', name: 'tree', component: TreeView, meta: { bare: true } },
     { path: '/vision', name: 'vision', component: VisionView },
     { path: '/worship-log', name: 'worship-log', component: WorshipLogView },
     { path: '/worship-log/:id', name: 'worship-detail', component: WorshipDetailView },
@@ -33,7 +34,6 @@ const routes: RouteRecordRaw[] = [
     { path: '/find-id', name: 'find-id', component: FindId },
     { path: '/reset-password', name: 'reset-password', component: ResetPassword },
 ];
-
 const router = createRouter({
     history: createWebHistory(),
     routes,
