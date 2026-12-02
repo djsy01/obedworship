@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router';
-import websiteIcon from '@/assets/icons/website.png';
-import instagramIcon from '@/assets/icons/instagram.png';
-import youtubeIcon from '@/assets/icons/Youtube.png';
+import websiteIcon from '@/assets/icons/globe.svg';
+import instagramIcon from '@/assets/icons/instagram.svg';
+import youtubeIcon from '@/assets/icons/youtube.svg';
 import TreeWorshipCard from '@/components/tree/TreeWorshipCard.vue';
 import { useTreeContent } from '@/composables/useTreeContent';
 import '@/styles/Tree.css';
@@ -24,7 +24,7 @@ const { logo, loading, worship, upcoming } = useTreeContent();
         </blockquote>
         <nav class="tree-socials" aria-label="OBED worship 링크">
           <RouterLink to="/" aria-label="홈페이지">
-            <img :src="websiteIcon" alt="" class="tree-home-icon" />
+            <img :src="websiteIcon" alt="" />
           </RouterLink>
           <a href="https://www.instagram.com/obed_worship/" target="_blank" rel="noopener" aria-label="Instagram">
             <img :src="instagramIcon" alt="" />

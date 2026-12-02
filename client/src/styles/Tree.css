@@ -22,7 +22,6 @@
 .tree-verse { margin: 16px 0 0; font-size: 0.875rem; line-height: 1.6; }
 .tree-socials { display: flex; justify-content: center; gap: 16px; margin: 24px 0 28px; }
 .tree-socials img { display: block; width: 28px; height: 28px; object-fit: contain; }
-.tree-home-icon { filter: invert(1); }
 .tree-worship { margin-bottom: 8px; }
 .tree-media {
   display: block;
