@@ -1,0 +1,60 @@
+.tree-page {
+  --tree-accent: #7f5af0;
+  --tree-line: #383348;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 48px 16px 40px;
+  background: #16161a;
+  color: #a4b1df;
+  text-align: center;
+}
+.tree-content { max-width: 480px; margin-inline: auto; }
+.tree-logo {
+  display: block;
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 16px;
+  border: 1px solid var(--tree-line);
+  border-radius: 50%;
+  object-fit: cover;
+}
+.tree-content h1 { margin: 0; color: #fbf9ff; font-size: 1.75rem; line-height: 1.2; }
+.tree-verse { margin: 16px 0 0; font-size: 0.875rem; line-height: 1.6; }
+.tree-socials { display: flex; justify-content: center; gap: 12px; margin: 24px 0 28px; }
+.tree-socials a {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid var(--tree-line);
+  border-radius: 50%;
+  background: #21212a;
+  color: #fbf9ff;
+}
+.tree-socials :is(img, svg) { width: 22px; height: 22px; object-fit: contain; }
+.tree-card {
+  padding: 16px;
+  margin-bottom: 12px;
+  border: 1px solid var(--tree-line);
+  border-radius: 16px;
+  background: #21212a;
+  overflow-wrap: anywhere;
+}
+.tree-card-label { margin: 0 0 12px; color: #c8b8ff; font-size: 0.875rem; font-weight: 700; }
+.tree-poster, .tree-video { display: block; width: 100%; border: 0; border-radius: 10px; }
+.tree-poster { max-height: 440px; object-fit: contain; }
+.tree-video { aspect-ratio: 16 / 9; }
+.tree-card h2 { margin: 14px 0 6px; font-size: 1.125rem; color: #fbf9ff; }
+.tree-date, .tree-loading { margin: 0 0 14px; font-size: 0.875rem; }
+.tree-link {
+  display: block;
+  padding: 14px 12px;
+  border: 1px solid var(--tree-accent);
+  border-radius: 10px;
+  background: #6944ce;
+  color: #fff;
+  font-weight: 700;
+}
+.tree-qna { background: #272038; }
+.tree-page a:hover { border-color: #c8b8ff; }
+.tree-page a:focus-visible { outline: 2px solid #c8b8ff; outline-offset: 3px; }
