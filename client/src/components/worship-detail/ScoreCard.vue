@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
+import { useRoute, useRouter } from "vue-router";
 import type { Worship } from "@/api/worship";
 import type { WorshipScore } from "@/api/worship-scores";
 import { toAbsoluteFileUrl } from "@/config/env";
@@ -8,12 +9,18 @@ const props = defineProps<{ worship: Worship; score: WorshipScore; editMode: boo
 const emit = defineEmits<{
   'delete-score': []; 'open-poster': [url: string]; 'preview-score': [score: WorshipScore]; 'download-score': [];
 }>();
+const route = useRoute();
+const router = useRouter();
 const posterUrl = computed(() => toAbsoluteFileUrl(props.score.thumbnail_url || props.worship.poster_url));
 const uploadDate = computed(() => props.score.uploaded_at
   ? new Date(props.score.uploaded_at).toLocaleDateString("ko-KR", { year: "numeric", month: "long", day: "numeric" })
   : "—");
+function download() {
+  if (props.isLoggedIn) return emit('download-score');
+  const { fullPath } = router.resolve({ path: route.path, query: { ...route.query, tab: 'scores' }, hash: route.hash });
+  return router.push({ name: 'login', query: { redirect: fullPath } });
+}
 </script>
-
 <template>
   <div class="score-single-container">
     <div class="score-single-card">
@@ -23,8 +30,7 @@ const uploadDate = computed(() => props.score.uploaded_at
           <img :src="posterUrl" :alt="worship.title + ' 포스터'" />
         </button>
         <div v-else class="score-placeholder-large">
-          <div class="pdf-icon-large">📋</div>
-          <p class="placeholder-title">악보 포스터</p>
+          <div class="pdf-icon-large">📋</div><p class="placeholder-title">악보 포스터</p>
           <p class="placeholder-subtitle">업로드된 포스터가 없습니다</p>
         </div>
       </div>
@@ -43,16 +49,11 @@ const uploadDate = computed(() => props.score.uploaded_at
         </div>
       </div>
       <div class="score-download-section">
-        <button v-if="isLoggedIn" class="btn score-preview-button" type="button" @click="emit('preview-score', score)">
-          악보 미리보기
+        <button v-if="isLoggedIn" class="btn score-preview-button" type="button" @click="emit('preview-score', score)">악보 미리보기</button>
+        <button class="btn primary download-btn-large" type="button" @click="download">
+          <span class="download-icon">📥</span>{{ isLoggedIn ? "송폼 + 악보 다운로드" : "로그인하고 다운로드" }}
         </button>
-        <button class="btn primary download-btn-large" type="button" :disabled="!isLoggedIn" @click="emit('download-score')">
-          <span class="download-icon">📥</span>
-          {{ isLoggedIn ? "송폼 + 악보 다운로드" : "🔒 로그인이 필요합니다" }}
-        </button>
-        <p class="download-note">
-          {{ isLoggedIn ? "PDF 파일에 송폼과 모든 악보가 포함되어 있습니다." : "로그인 후 다운로드할 수 있습니다." }}
-        </p>
+        <p v-if="isLoggedIn" class="download-note">PDF 파일에 송폼과 모든 악보가 포함되어 있습니다.</p>
       </div>
     </div>
   </div>
