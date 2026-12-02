@@ -65,6 +65,8 @@
 
 ## 🔐 테스트 계정 (Mock)
 
+> **Vite 개발 모드(`npm run dev`) 전용**입니다. 아래 계정은 `import.meta.env.DEV`일 때만 동작하며(`src/composables/auth-session.ts`), 프로덕션 빌드와 운영 서버에서는 비활성화되어 로그인할 수 없습니다. 운영 계정 정보가 아닙니다.
+
 ### 3개 역할 체계
 
 - `admin` = 콘텐츠 및 회원 권한 관리, `operator` = 콘텐츠 관리
@@ -306,7 +308,7 @@ client/
 
 ### 인증 API (`/auth`)
 
-> 현재 Mock 인증 사용 중. 실제 구현 필요.
+> 운영은 `server/`의 JWT 인증을 사용합니다. Mock 로그인은 Vite 개발 모드에서만 동작합니다.
 
 ```text
 POST /auth/login          - 로그인 (email, password)
