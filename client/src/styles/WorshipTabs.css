@@ -26,3 +26,35 @@
 .score-preview-button {
   margin-bottom: 0.75rem;
 }
+
+.scripture-section blockquote {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.scripture-section blockquote p {
+  display: flex;
+  gap: 0.5em;
+  margin: 0;
+}
+
+.verse-no {
+  flex: none;
+  min-width: 1.2em;
+  color: var(--ow-text-muted);
+  font-weight: 600;
+  text-align: right;
+}
+
+.scripture-reference {
+  margin: 0.65rem 0 0;
+  color: var(--ow-text-muted);
+  font-size: 0.875rem;
+}
+
+.worship-save-error {
+  margin: 0 0 1rem;
+  color: var(--ow-danger, #b42318);
+  font-weight: 600;
+}

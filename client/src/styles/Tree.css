@@ -17,6 +17,7 @@
   margin: 0 auto 16px;
   border-radius: 50%;
   object-fit: cover;
+  filter: invert(1);
 }
 .tree-header h1 { margin: 0; color: #fbf9ff; font-size: 1.75rem; line-height: 1.2; }
 .tree-verse { margin: 16px 0 0; font-size: 0.875rem; line-height: 1.6; }

@@ -34,6 +34,9 @@ function formatDateWithDay(value: string) {
         </div>
       </div>
       <p v-if="editMode" class="hero-description"><textarea v-model="editForm.description" rows="3"></textarea></p>
-      <p v-else class="hero-description">{{ worship.description }}</p>
+      <div v-else-if="worship.description" class="hero-description">
+        <span class="hero-info-label">설교 주제</span>
+        <div>{{ worship.description }}</div>
+      </div>
     </div>
 </template>

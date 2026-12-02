@@ -7,13 +7,15 @@ import "../styles/Login.css";
 const router = useRouter();
 const route = useRoute();
 const { login, error, loading } = useAuth();
-
 const email = ref("");
 const password = ref("");
-
 const handleSubmit = async () => {
   if (loading.value) return;
-  if (await login(email.value, password.value)) await router.replace("/");
+  if (!await login(email.value, password.value)) return;
+  const { redirect } = route.query;
+  const isInternal = typeof redirect === "string" && redirect.startsWith("/") &&
+    !redirect.startsWith("//") && !redirect.includes("://") && !/[\\\t\r\n]/.test(redirect);
+  await router.replace(isInternal ? redirect : "/");
 };
 </script>
 
@@ -44,10 +46,8 @@ const handleSubmit = async () => {
             required
           />
         </div>
-
         <button type="submit" class="btn primary login-btn" :disabled="loading">로그인</button>
       </form>
-
       <div class="form-links">
         <RouterLink to="/register">회원가입</RouterLink>
       </div>
