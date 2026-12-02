@@ -11,7 +11,7 @@ const video = computed(() => getYouTubeEmbedUrl(props.worship.promo_video || '')
 const weekday = new Intl.DateTimeFormat('ko-KR', { weekday: 'short' });
 const displayDate = computed(() => {
   const date = props.worship.date;
-  return `${date.slice(5).replace('-', '.')} ${weekday.format(new Date(`${date}T00:00:00`))}`;
+  return `${date.slice(2).split('-').join('.')} ${weekday.format(new Date(`${date}T00:00:00`))}`;
 });
 </script>
 
