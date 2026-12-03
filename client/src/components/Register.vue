@@ -2,7 +2,6 @@
 import { computed, reactive, ref, toRef } from "vue";
 import { useRouter } from "vue-router";
 import { authApi } from "@/api/auth";
-import { errorMessage } from "@/api/errorMessage";
 import { useAuth } from "@/composables/useAuth";
 import {
   usePasswordStrength,
@@ -44,8 +43,8 @@ const handleSendVerification = async () => {
   try {
     await authApi.sendVerification(formData.email);
     alert("인증번호가 발송되었습니다. 이메일을 확인해주세요.");
-  } catch (error: unknown) {
-    alert(errorMessage(error) || "인증번호 발송에 실패했습니다.");
+  } catch (error: any) {
+    alert(error.response?.data?.message || "인증번호 발송에 실패했습니다.");
   } finally {
     isSendingCode.value = false;
   }
@@ -61,8 +60,8 @@ const handleVerifyCode = async () => {
     await authApi.verifyCode(formData.email, formData.verificationCode);
     alert("이메일 인증이 완료되었습니다.");
     isVerified.value = true;
-  } catch (error: unknown) {
-    alert(errorMessage(error) || "인증번호가 올바르지 않습니다.");
+  } catch (error: any) {
+    alert(error.response?.data?.message || "인증번호가 올바르지 않습니다.");
   }
 };
 

@@ -2,7 +2,6 @@
 import { computed, reactive, ref, toRef } from "vue";
 import { useRouter } from "vue-router";
 import { authApi } from "@/api/auth";
-import { errorMessage } from "@/api/errorMessage";
 import {
   usePasswordStrength,
   PASSWORD_STRENGTH_LABEL,
@@ -44,8 +43,8 @@ const handleSendEmail = async () => {
   try {
     await authApi.forgotPassword(formData.email);
     alert("입력하신 이메일로 인증번호가 발송되었습니다.");
-  } catch (error: unknown) {
-    alert(errorMessage(error) || "인증번호 발송에 실패했습니다.");
+  } catch (error: any) {
+    alert(error.response?.data?.message || "인증번호 발송에 실패했습니다.");
   } finally {
     isSendingCode.value = false;
   }
@@ -62,8 +61,8 @@ const handleVerifyEmail = async () => {
     alert("이메일 인증이 완료되었습니다. 새 비밀번호를 입력해주세요.");
     isEmailVerified.value = true;
     step.value = 2;
-  } catch (error: unknown) {
-    alert(errorMessage(error) || "인증번호가 일치하지 않습니다.");
+  } catch (error: any) {
+    alert(error.response?.data?.message || "인증번호가 일치하지 않습니다.");
   }
 };
 
@@ -78,13 +77,27 @@ const handleSubmit = async () => {
     await authApi.resetPassword(formData.email, formData.newPassword);
     alert("비밀번호 재설정이 완료되었습니다! 새로운 비밀번호로 로그인해주세요.");
     router.push("/login");
-  } catch (error: unknown) {
-    alert(errorMessage(error) || "비밀번호 재설정에 실패했습니다.");
+  } catch (error: any) {
+    alert(error.response?.data?.message || "비밀번호 재설정에 실패했습니다.");
   } finally {
     isSubmitting.value = false;
   }
 };
 </script>
+
+<style scoped>
+.panel-hint {
+  font-size: 0.8rem;
+  color: #4a1f2f;
+  margin-top: 1rem;
+  font-weight: 500;
+}
+.section-subtitle {
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+  color: #555;
+}
+</style>
 
 <template>
   <div class="login-container">
@@ -190,17 +203,3 @@ const handleSubmit = async () => {
     </div>
   </div>
 </template>
-
-<style scoped>
-.panel-hint {
-  font-size: 0.8rem;
-  color: #4a1f2f;
-  margin-top: 1rem;
-  font-weight: 500;
-}
-.section-subtitle {
-  margin: 0 0 1rem;
-  font-size: 0.9rem;
-  color: #555;
-}
-</style>

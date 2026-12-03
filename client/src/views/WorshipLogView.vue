@@ -2,7 +2,7 @@
 import { computed, ref, onMounted } from "vue";
 import { useRouter } from "vue-router";
 import { useAuth } from "@/composables/useAuth";
-import { worshipApi, type CreateWorshipDto, type Worship } from "@/api/worship";
+import { worshipApi, type Worship } from "@/api/worship";
 import WorshipCard from "@/components/worship-log/WorshipCard.vue";
 import AddWorshipModal from "@/components/worship-log/AddWorshipModal.vue";
 import "../styles/WorshipLog.css";
@@ -40,10 +40,10 @@ const deleteWorship = async (id: number) => {
   finally { loading.value = false; }
 };
 
-const handleAddSubmit = async (data: CreateWorshipDto) => {
+const handleAddSubmit = async (data: Record<string, unknown>) => {
   loading.value = true;
   try {
-    const response = await worshipApi.create(data);
+    const response = await worshipApi.create(data as any);
     alert("집회가 추가되었습니다!"); showAddModal.value = false; await fetchWorships();
     router.push({ name: "worship-detail", params: { id: response.data.id.toString() } });
   } catch { alert("집회 추가에 실패했습니다"); }
