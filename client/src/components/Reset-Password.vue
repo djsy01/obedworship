@@ -85,20 +85,6 @@ const handleSubmit = async () => {
 };
 </script>
 
-<style scoped>
-.panel-hint {
-  font-size: 0.8rem;
-  color: #4a1f2f;
-  margin-top: 1rem;
-  font-weight: 500;
-}
-.section-subtitle {
-  margin: 0 0 1rem;
-  font-size: 0.9rem;
-  color: #555;
-}
-</style>
-
 <template>
   <div class="login-container">
     <div class="login-box">
@@ -203,3 +189,17 @@ const handleSubmit = async () => {
     </div>
   </div>
 </template>
+
+<style scoped>
+.panel-hint {
+  font-size: 0.8rem;
+  color: #4a1f2f;
+  margin-top: 1rem;
+  font-weight: 500;
+}
+.section-subtitle {
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+  color: #555;
+}
+</style>

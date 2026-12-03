@@ -14,8 +14,10 @@ const verses = computed(() => (props.worship.scripture_text || "").split("\n").m
   <section v-if="editMode || worship.scripture_text" class="info-section scripture-section">
     <div v-if="editMode" class="form-group">
       <label for="worship-scripture">주제 말씀</label>
-      <input id="worship-scripture" v-model="scripture" type="text" class="edit-input"
-        placeholder="예) 마가복음 3장 1~4절" />
+      <input
+id="worship-scripture" v-model="scripture" type="text" class="edit-input"
+        placeholder="예) 마가복음 3장 1~4절"
+      />
     </div>
     <template v-else>
       <h2 class="section-subtitle">주제 말씀</h2>

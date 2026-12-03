@@ -42,16 +42,14 @@ function edit(ticket: Ticket) {
         </div>
         <button v-if="isAdmin" class="btn primary" @click="editing = undefined; creating = true">+ 집회 추가</button>
       </div>
-      <TicketForm v-if="isAdmin && (creating || editing)" :key="editing?.id ?? 'new'" :ticket="editing"
-        @cancel="closeForm" @saved="closeForm(); reload()" />
+      <TicketForm v-if="isAdmin && (creating || editing)" :key="editing?.id ?? 'new'" :ticket="editing" @cancel="closeForm" @saved="closeForm(); reload()" />
       <div v-if="loading" class="loading">불러오는 중...</div>
       <div v-else-if="error" class="error">
         <p>집회 정보를 불러오지 못했습니다.</p>
         <button class="btn primary" @click="reload">다시 시도</button>
       </div>
       <div v-else class="tickets-grid">
-        <TicketCard v-for="ticket in tickets" :key="ticket.id" :ticket="ticket" :is-admin="isAdmin"
-          @edit="edit(ticket)" @apply="apply(ticket)" @changed="reload" />
+        <TicketCard v-for="ticket in tickets" :key="ticket.id" :ticket="ticket" :is-admin="isAdmin" @edit="edit(ticket)" @apply="apply(ticket)" @changed="reload" />
         <p v-if="!tickets.length" class="empty-text">현재 신청 가능한 집회가 없습니다.</p>
       </div>
       <TicketApplicationForm v-if="target" :ticket="target" @close="target = undefined" />

@@ -255,8 +255,6 @@ const lookupUserId = async () => {
 };
 </script>
 
-<style scoped src="@/styles/MemberEditModal.css"></style>
-
 <template>
     <div v-if="isOpen" class="modal-overlay" @click.self="closeModal">
         <div class="modal-content">
@@ -405,3 +403,5 @@ const lookupUserId = async () => {
         </div>
     </div>
 </template>
+
+<style scoped src="@/styles/MemberEditModal.css"></style>

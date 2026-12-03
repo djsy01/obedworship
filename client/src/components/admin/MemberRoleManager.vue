@@ -27,7 +27,9 @@ const { email, users, status, busy, search, changeRole } = useMemberRoles();
               <button
                 v-if="user.role !== 'admin' && user.id !== currentUser?.id" class="btn-upload"
                 type="button" :disabled="busy" @click="changeRole(user)"
-              >{{ user.role === "operator" ? "사용자로 변경" : "운영자로 지정" }}</button>
+              >
+                {{ user.role === "operator" ? "사용자로 변경" : "운영자로 지정" }}
+              </button>
             </td>
           </tr>
         </tbody>
