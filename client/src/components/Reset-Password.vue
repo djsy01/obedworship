@@ -42,5 +42,6 @@ const { email, verificationCode, isVerified, isSendingCode, sendCode, verifyCode
 .section-subtitle {
   margin: 0 0 1rem;
   font-size: 0.9rem;
+  color: #555;
 }
 </style>

@@ -36,5 +36,6 @@ const emit = defineEmits<{ send: []; verify: [] }>();
 .section-subtitle {
   margin: 0 0 1rem;
   font-size: 0.9rem;
+  color: #555;
 }
 </style>
