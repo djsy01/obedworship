@@ -2,6 +2,15 @@ import axios from "./axios";
 import type { Member, CreateMemberDto, UpdateMemberDto } from "./members-types";
 export type * from "./members-types";
 
+const userLookupPath = "/members/user-lookup";
+
+export function lookupUserByEmail(email: string) {
+  return axios.get<{ success: true; data: { id: number; name: string } }>(
+    userLookupPath,
+    { params: { email } },
+  );
+}
+
 export const memberApi = {
   getAll: () => axios.get<Member[]>("/members"),
 

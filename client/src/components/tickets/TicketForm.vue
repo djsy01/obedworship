@@ -3,7 +3,7 @@ import { onMounted, ref } from "vue";
 import { useTicketForm, ticketPrices } from "@/composables/useTicketForm";
 import type { Ticket } from "@/api/tickets";
 
-const { ticket } = defineProps<{ ticket?: Ticket }>();
+const { ticket = undefined } = defineProps<{ ticket?: Ticket }>();
 const emit = defineEmits<{ saved: []; cancel: [] }>();
 const { fields, worships, worshipId, loadWorships, selectWorship, poster, saving, save } = useTicketForm(ticket);
 const file = ref<File>();

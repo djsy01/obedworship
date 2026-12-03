@@ -1,9 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
-
-const props = defineProps<{ show: boolean; title: string; uploading: boolean }>();
+defineProps<{ show: boolean; title: string; uploading: boolean }>();
 const emit = defineEmits<{ close: []; upload: [file: File] }>();
-
 const selectedFile = ref<File | null>(null);
 const previewUrl = ref("");
 const fileInput = ref<HTMLInputElement | null>(null);
@@ -25,11 +23,9 @@ const handleFileSelect = (event: Event) => {
   reader.onload = (e) => { previewUrl.value = e.target?.result as string; };
   reader.readAsDataURL(file);
 };
-
 const handleClose = () => { selectedFile.value = null; previewUrl.value = ""; if (fileInput.value) fileInput.value.value = ""; emit("close"); };
 const handleUpload = () => { if (selectedFile.value) emit("upload", selectedFile.value); };
 </script>
-
 <template>
   <div v-if="show" class="modal-overlay" @click="handleClose">
     <div class="modal-content" @click.stop>
