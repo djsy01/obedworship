@@ -2,6 +2,7 @@
 import { ref, watch, computed } from 'vue';
 import { memberApi, type Member } from '@/api/members';
 import axios from '@/api/axios';
+import { errorMessage } from '@/api/errorMessage';
 
 interface Props {
     isOpen: boolean;
@@ -223,10 +224,11 @@ const handleSubmit = async () => {
             emit('success');
             closeModal();
         }, 500);
-    } catch (error: any) {
-        console.error('저장 실패:', error);
-        uploadMessage.value = `오류: ${error.response?.data?.message || error.message}`;
-        alert(`저장에 실패했습니다: ${error.response?.data?.message || error.message}`);
+    } catch (error: unknown) {
+      console.error('저장 실패:', error);
+      const message = errorMessage(error) || (error instanceof Error ? error.message : undefined);
+      uploadMessage.value = `오류: ${message}`;
+      alert(`저장에 실패했습니다: ${message}`);
     } finally {
         isSubmitting.value = false;
     }
@@ -249,8 +251,8 @@ const lookupUserId = async () => {
         } else {
             userLookupMessage.value = '해당 이메일의 사용자를 찾지 못했습니다.';
         }
-    } catch (error: any) {
-        userLookupMessage.value = error.response?.data?.message || '사용자 조회에 실패했습니다.';
+    } catch (error: unknown) {
+      userLookupMessage.value = errorMessage(error) || '사용자 조회에 실패했습니다.';
     }
 };
 </script>
