@@ -44,3 +44,17 @@ const emit = defineEmits<{ lookup: [] }>();
 </template>
 
 <style scoped src="@/styles/MemberEditModal.css"></style>
+
+<style scoped>
+.user-lookup-row input[type="email"] {
+  flex: 1;
+  min-width: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--ow-border-stronger);
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: inherit;
+  background: var(--ow-surface-2);
+  color: var(--ow-text-strong);
+}
+</style>
