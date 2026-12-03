@@ -1,10 +1,7 @@
 import { ref } from "vue";
-import { isAxiosError } from "axios";
+import { errorMessage } from "@/api/errorMessage";
 import { adminUsersApi, type AdminUser, type EditableRole } from "@/api/adminUsers";
 import { roleLabels } from "@/composables/session";
-
-const errorMessage = (error: unknown, fallback: string) =>
-  (isAxiosError<{ message?: string }>(error) && error.response?.data?.message) || fallback;
 
 export function useMemberRoles() {
   const email = ref("");
@@ -27,7 +24,7 @@ export function useMemberRoles() {
       users.value = data.data;
       status.value = users.value.length ? "" : "검색 결과가 없습니다.";
     } catch (error) {
-      status.value = errorMessage(error, "회원을 검색하지 못했습니다.");
+      status.value = errorMessage(error) || "회원을 검색하지 못했습니다.";
     } finally {
       busy.value = false;
     }
@@ -44,7 +41,7 @@ export function useMemberRoles() {
       Object.assign(user, data.data);
       status.value = "회원 권한을 변경했습니다.";
     } catch (error) {
-      status.value = errorMessage(error, "회원 권한을 변경하지 못했습니다.");
+      status.value = errorMessage(error) || "회원 권한을 변경하지 못했습니다.";
     } finally {
       busy.value = false;
     }

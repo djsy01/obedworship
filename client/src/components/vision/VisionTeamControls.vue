@@ -16,6 +16,8 @@ const emit = defineEmits<{ add: [] }>();
     <button
       style="padding:0.75rem 1.5rem;background:#4caf50;color:white;border:none;border-radius:4px;cursor:pointer;font-weight:bold;font-size:1rem"
       @click="emit('add')"
-    >➕ 새 멤버 추가</button>
+    >
+      ➕ 새 멤버 추가
+    </button>
   </div>
 </template>

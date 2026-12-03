@@ -24,8 +24,12 @@ const { category, questions, asking, loading, failed, editing, answered, reload 
           <div class="stat-card"><div class="stat-label">답변 완료</div><div class="stat-value">{{ answered }}</div></div>
         </div>
         <div class="qna-filters">
-          <button v-for="item in categories" :key="item" class="filter-btn"
-            :class="{ active: category === item }" @click="category = item">{{ item }}</button>
+          <button
+            v-for="item in categories" :key="item" class="filter-btn"
+            :class="{ active: category === item }" @click="category = item"
+          >
+            {{ item }}
+          </button>
           <button class="filter-btn" :disabled="!isLoggedIn" @click="asking = !asking">
             {{ !isLoggedIn ? "로그인 후 질문하기" : asking ? "질문 취소" : "질문하기" }}
           </button>
@@ -36,9 +40,11 @@ const { category, questions, asking, loading, failed, editing, answered, reload 
           <p>질문을 불러오지 못했습니다.</p><button class="btn" @click="reload">다시 시도</button>
         </div>
         <div v-else-if="questions.length" class="qna-list">
-          <QnaCard v-for="question in questions" :key="question.id" :question="question" :is-admin="isAdmin"
+          <QnaCard
+            v-for="question in questions" :key="question.id" :question="question" :is-admin="isAdmin"
             :editing="editing === question.id" @edit="editing = question.id" @cancel="editing = undefined"
-            @saved="editing = undefined; reload()" />
+            @saved="editing = undefined; reload()"
+          />
         </div>
         <div v-else class="qna-empty">
           <div class="qna-empty-icon">💬</div><h3>등록된 질문이 없습니다</h3><p>첫 번째 질문을 남겨보세요!</p>

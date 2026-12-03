@@ -35,8 +35,10 @@ async function remove() {
       <div class="qna-answer-content">{{ question.answer }}</div>
       <div v-if="question.answer_date" class="qna-answer-meta">{{ date.format(new Date(question.answer_date)) }}</div>
     </div>
-    <QnaAnswerForm v-if="isAdmin && editing" :id="question.id" :initial-answer="question.answer"
-      @cancel="emit('cancel')" @saved="emit('saved')" />
+    <QnaAnswerForm
+      v-if="isAdmin && editing" :id="question.id" :initial-answer="question.answer"
+      @cancel="emit('cancel')" @saved="emit('saved')"
+    />
     <div v-if="isAdmin || question.can_delete" class="qna-admin-actions">
       <button v-if="isAdmin && !editing" class="btn btn--primary btn--sm" @click="emit('edit')">
         {{ question.answer ? "답변 수정" : "답변하기" }}
