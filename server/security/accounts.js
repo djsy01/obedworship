@@ -1,9 +1,9 @@
 const { error } = require('../utils/sql');
 const profileFields = 'id, email, name, role, phone, is_active, email_verified, created_at, last_login_at';
-function emailAddress(input) {
+function emailAddress(input, maxLength = 254) {
     if (typeof input !== 'string') throw error(400, '이메일을 확인해주세요.');
     const email = input.trim().toLowerCase();
-    if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw error(400, '이메일을 확인해주세요.');
+    if (email.length > maxLength || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw error(400, '이메일을 확인해주세요.');
     return email;
 }
 function password(value) {
