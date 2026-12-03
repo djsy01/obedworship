@@ -1,7 +1,8 @@
 const router = require('express').Router();
-const { rows, one } = require('../utils/sql');
+const { rows, one, error } = require('../utils/sql');
 const { contentWrites } = require('../utils/content');
-const { isStaff } = require('../security/access');
+const { isStaff, staff } = require('../security/access');
+const { emailAddress } = require('../security/accounts');
 const { upload, images } = require('../security/uploads');
 const { saveFile } = require('../utils/files');
 const { withRelations, registerRelations } = require('../utils/member-relations');
@@ -14,6 +15,12 @@ router.get('/', async (req, res) => {
         values.push(req.query.affiliation);
     }
     res.json(await Promise.all((await rows(sql, values)).map(withRelations)));
+});
+router.get('/user-lookup', staff, async (req, res) => {
+    const email = emailAddress(req.query.email, 255);
+    const [user] = await rows('SELECT id, name FROM users WHERE LOWER(email) = ? LIMIT 1', [email]);
+    if (!user) throw error(404, '해당 이메일의 사용자를 찾지 못했습니다.');
+    res.json({ success: true, data: { id: user.id, name: user.name } });
 });
 router.get('/:id', async (req, res) => {
     const member = await one('SELECT * FROM members WHERE id = ? AND (is_active = 1 OR ?)',

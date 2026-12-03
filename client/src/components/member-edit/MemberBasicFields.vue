@@ -1,6 +1,6 @@
 <script setup lang="ts">
+import { isAdmin } from "@/composables/session";
 import { affiliations } from "./memberOptions";
-
 defineProps<{ lookupMessage: string }>();
 const name = defineModel<string>("name", { required: true });
 const affiliation = defineModel<string>("affiliation", { required: true });
@@ -9,7 +9,6 @@ const emailQuery = defineModel<string>("emailQuery", { required: true });
 const description = defineModel<string>("description", { required: true });
 const emit = defineEmits<{ lookup: [] }>();
 </script>
-
 <template>
   <div class="form-section">
     <h3>기본 정보</h3>
@@ -28,13 +27,13 @@ const emit = defineEmits<{ lookup: [] }>();
       <label for="user_id">연결할 사용자 ID</label>
       <input id="user_id" v-model.number="userId" type="number" min="1" placeholder="users.id 입력 (선택)" />
     </div>
-    <div class="form-group user-lookup">
+    <div v-if="isAdmin" class="form-group user-lookup">
       <label for="user_email">사용자 이메일로 찾기</label>
       <div class="user-lookup-row">
         <input id="user_email" v-model="emailQuery" type="email" placeholder="email@example.com" />
         <button type="button" class="btn-lookup" @click="emit('lookup')">검색</button>
       </div>
-      <p class="lookup-message">{{ lookupMessage }}</p>
+      <p class="lookup-message" role="status">{{ lookupMessage }}</p>
     </div>
     <div class="form-group">
       <label for="description">소개/설명</label>
@@ -42,5 +41,17 @@ const emit = defineEmits<{ lookup: [] }>();
     </div>
   </div>
 </template>
-
 <style scoped src="@/styles/MemberEditModal.css"></style>
+<style scoped>
+.user-lookup-row input[type="email"] {
+  flex: 1;
+  min-width: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--ow-border-stronger);
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: inherit;
+  background: var(--ow-surface-2);
+  color: var(--ow-text-strong);
+}
+</style>
