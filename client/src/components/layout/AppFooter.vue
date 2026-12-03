@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import soundcloudIcon from '@/assets/icons/soundcloud.png';
-import instagramIcon from '@/assets/icons/instagram.png';
-import youtubeIcon from '@/assets/icons/Youtube.png';
+import soundcloudIcon from '@/assets/icons/soundcloud.svg';
+import instagramIcon from '@/assets/icons/instagram.svg';
+import youtubeIcon from '@/assets/icons/youtube.svg';
 </script>
 
 <template>
