@@ -29,8 +29,10 @@ const { profile, quantities, total, amount, note, agreed, saving, submit } =
               <span class="type-price">{{ ticket[price.key] ? ticket[price.key]?.toLocaleString() + '원' : '무료' }}</span>
               <span class="type-desc">{{ price.description }}</span>
             </label>
-            <input :id="price.key" v-model.number="quantities[price.key]" type="number"
-              min="0" max="20" required class="ticket-input" />
+            <input
+              :id="price.key" v-model.number="quantities[price.key]" type="number"
+              min="0" max="20" required class="ticket-input"
+            />
           </div>
         </div>
         <div class="total-section">총 {{ total }}장 · {{ amount.toLocaleString() }}원</div>

@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { ref, watch } from "vue";
+import type { CreateWorshipDto } from "@/api/worship";
 defineProps<{ show: boolean; loading: boolean }>();
-const emit = defineEmits<{ close: []; submit: [data: Record<string, unknown>] }>();
+const emit = defineEmits<{ close: []; submit: [data: CreateWorshipDto] }>();
 
 const initialForm = () => ({
   date: "", year: new Date().getFullYear(), title: "",
@@ -21,7 +22,6 @@ const handleSubmit = () => {
 };
 const handleClose = () => { reset(); emit("close"); };
 </script>
-
 <template>
   <div v-if="show" class="panel">
     <h2 class="panel-title">새 집회 추가</h2>
