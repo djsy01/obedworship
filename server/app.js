@@ -5,7 +5,13 @@ const multer = require('multer');
 const { identify, staffWrites } = require('./security/access');
 
 const app = express();
+app.disable('x-powered-by');
 app.set('trust proxy', 1);
+app.use((req, res, next) => {
+    res.set('X-Content-Type-Options', 'nosniff');
+    res.set('Referrer-Policy', 'no-referrer');
+    next();
+});
 const origins = (process.env.CORS_ORIGIN || 'http://localhost:5173').split(',').map(s => s.trim());
 app.use(cors({ origin: origins, credentials: true }));
 app.use(express.json());
