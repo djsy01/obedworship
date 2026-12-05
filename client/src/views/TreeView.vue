@@ -3,6 +3,7 @@ import { RouterLink } from 'vue-router';
 import websiteIcon from '@/assets/icons/globe.svg';
 import instagramIcon from '@/assets/icons/instagram.svg';
 import youtubeIcon from '@/assets/icons/youtube.svg';
+import soundcloudIcon from '@/assets/icons/soundcloud.svg';
 import TreeSongCard from '@/components/tree/TreeSongCard.vue';
 import TreeWorshipCard from '@/components/tree/TreeWorshipCard.vue';
 import { useTreeContent } from '@/composables/useTreeContent';
@@ -32,6 +33,9 @@ const { logo, loading, worship, upcoming } = useTreeContent();
           </a>
           <a href="https://www.youtube.com/@OBED_WORSHIP" target="_blank" rel="noopener" aria-label="YouTube">
             <img :src="youtubeIcon" alt="" />
+          </a>
+          <a href="https://soundcloud.com/obed-497061928" target="_blank" rel="noopener" aria-label="SoundCloud">
+            <img :src="soundcloudIcon" alt="" />
           </a>
         </nav>
       </header>
