@@ -8,7 +8,7 @@
 
 ## Local Development and Build
 
-Use Node.js 20.19+ within the 20.x series or 22.12+. Run `npm ci` separately in `client/` and `server/`. Configure development MySQL credentials and `JWT_SECRET` in `server/.env`. Keep credentials out of Git.
+Use Node.js 24 for local development and CI. The client declares `^20.19.0 || >=22.12.0` in `engines`. Run `npm ci` separately in `client/` and `server/`. Configure development MySQL credentials and `JWT_SECRET` in `server/.env`. Keep credentials out of Git.
 
 | Directory | Command | Purpose |
 | --- | --- | --- |
@@ -28,6 +28,29 @@ Run `npm test` from the repository root after every change. Install client depen
 The line check includes working-tree changes against `HEAD` and new, unignored source files. For a committed PR, use its merge base, for example `CHECK_BASE="$(git merge-base HEAD origin/dev)" npm test`.
 
 Report each result and any outstanding failures. Run `npm --prefix server test` for the Node.js backend tests. Exercise changed flows against local Express, including each affected user role.
+
+### Server Tests with MySQL
+
+Set `OBED_TEST_DB_PORT` to run the MySQL integration tests. Local runs skip them when the variable is unset, and CI requires it. With the port set to `3306`, a stopped MySQL service causes `ECONNREFUSED 127.0.0.1:3306`.
+
+Start MySQL 8.0 with the test database and credentials using Docker.
+
+```sh
+docker run --rm -d --name obed-test-mysql -p 127.0.0.1:3307:3306 \
+  -e MYSQL_ROOT_PASSWORD=local-test-root -e MYSQL_DATABASE=obed_worship \
+  -e MYSQL_USER=obed_test -e MYSQL_PASSWORD=local-test-db mysql:8.0
+```
+
+Once MySQL is accepting connections, apply the schema from the repository root using the same extraction as CI, then run the tests.
+
+```sh
+awk '/^CREATE TABLE / { emit=1 } /^\x60\x60\x60/ { emit=0 } emit' database/MySQL.md |
+  docker exec -i -e MYSQL_PWD=local-test-db obed-test-mysql \
+    mysql --default-character-set=utf8mb4 -h127.0.0.1 -uobed_test obed_worship
+OBED_TEST_DB_PORT=3307 npm --prefix server test
+```
+
+Stop the test database with `docker stop obed-test-mysql` when finished.
 
 ## Commits and Pull Requests
 
