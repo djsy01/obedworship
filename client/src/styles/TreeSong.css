@@ -1,0 +1,18 @@
+.tree-song {
+  margin: 20px 0 16px;
+}
+
+.tree-song-label {
+  margin: 0 0 8px;
+  color: var(--tree-muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.tree-song-player {
+  display: block;
+  width: 100%;
+  height: 166px;
+  border: 0;
+  background: #16161a;
+}
