@@ -1,9 +1,10 @@
 const router = require('express').Router();
 const { one } = require('../utils/sql');
 const { authorizeFile } = require('../security/file-access');
+const { fileLimiter } = require('../security/rate-limit');
 const { fileTag, matchesTag, formatFile, transferFile } = require('../utils/file-delivery');
 
-router.get('/:id', async (req, res) => {
+router.get('/:id', fileLimiter, async (req, res) => {
     res.set('Cache-Control', 'private, no-store');
     const rawId = req.params.id;
     const id = /^0*[1-9]\d{0,9}$/.test(rawId) ? Number(rawId) : rawId;
