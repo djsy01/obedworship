@@ -1,5 +1,6 @@
 const router = require('express').Router();
 const { signedIn, isStaff } = require('../security/access');
+const { apiLimiter } = require('../security/rate-limit');
 const { update, one, fields, error } = require('../utils/sql');
 const { profile, questions, downloads } = require('../utils/profile');
 const { applications } = require('../utils/applications');
@@ -7,6 +8,7 @@ const { fileId } = require('../utils/file-links');
 const { authorizeFile } = require('../security/file-access');
 const editable = 'name phone profile_photo_url';
 
+router.use(apiLimiter);
 router.use(signedIn);
 router.use('/:userId', (req, res, next) => {
     if (req.params.userId !== String(req.user.id)) return res.sendStatus(403);
