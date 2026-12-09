@@ -45,8 +45,12 @@ DB_USER=your-db-user
 DB_PASS=your-db-password
 DB_NAME=your-db-name
 DB_PORT=3306
+# DB_SOCKET=/var/run/mysqld/mysqld.sock
 JWT_SECRET=your-jwt-secret
 ```
+
+선택 항목인 `DB_SOCKET`에 경로(예: `/var/run/mysqld/mysqld.sock`)를 지정하면 서버는 `DB_HOST`와 `DB_PORT` 대신 유닉스 소켓으로 접속해 MySQL 재시작 후 인증 실패를 방지합니다.
+
 ### Node.js 서버 실행
 `server/`에서 실행합니다. `npm start`는 `node app.js`를 호출합니다.
 ```bash

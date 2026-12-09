@@ -153,7 +153,7 @@ npm ci
 npm start
 ```
 
-> `server/.env`에 `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASS`, `DB_NAME`, `JWT_SECRET`, `CORS_ORIGIN`, `PORT`, `RESEND_API_KEY`, `EMAIL_FROM`을 설정합니다. `.env`는 git에 커밋되지 않습니다.
+> `server/.env`에 `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASS`, `DB_NAME`, `JWT_SECRET`, `CORS_ORIGIN`, `PORT`, `RESEND_API_KEY`, `EMAIL_FROM`을 설정하고, 필요 시 `DB_SOCKET`을 설정합니다. `.env`는 git에 커밋되지 않습니다.
 
 ### 검사
 
@@ -177,7 +177,8 @@ npm run start:dev
 ### Database
 
 - Oracle Cloud 인스턴스에 자체 호스팅한 MySQL 사용
-- `server/`는 `DB_HOST`/`DB_USER`/`DB_PASS`/`DB_NAME`/`DB_PORT`, `test-server`는 `DATABASE_URL` 환경변수로 접속
+- `server/`는 `DB_HOST`/`DB_USER`/`DB_PASS`/`DB_NAME`/`DB_PORT` 및 선택 항목 `DB_SOCKET`을 사용하고, `test-server`는 `DATABASE_URL` 환경변수로 접속
+- 선택 항목인 `DB_SOCKET`에 경로(예: `/var/run/mysqld/mysqld.sock`)를 지정하면 서버는 `DB_HOST`와 `DB_PORT` 대신 유닉스 소켓으로 접속해 MySQL 재시작 후 인증 실패를 방지합니다.
 - 로컬 개발 시 SSH 터널링 필요: [docs/ORACLE_DEPLOYMENT.md](./docs/ORACLE_DEPLOYMENT.md) 참고
 
 ---
