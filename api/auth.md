@@ -1,6 +1,8 @@
 # Auth API
 
-> **미구현.** `test-server/src/auth/`의 `auth.controller.ts`, `auth.service.ts`, `auth.dto.ts`, `auth.module.ts`는 모두 빈 파일이며, `app.module.ts`에도 등록되어 있지 않습니다. 아래는 프론트엔드 `client/src/api/auth.ts`에 이미 작성된 **클라이언트 기준 설계안**이며, 실제 호출 시 404가 발생합니다. 백엔드 구현 시 이 문서를 실제 스펙으로 갱신해야 합니다. 표기 규칙은 [README](./README.md#표기-규칙) 참고.
+> **참고:** 운영 `server/`는 `/auth` 라우트(`server/routes/auth.js`)를 구현하고 있습니다. 아래 메모는 2026-12-28에 삭제된 `test-server` 기준 기록입니다.
+>
+> **미구현(test-server 기준).** `test-server/src/auth/`의 `auth.controller.ts`, `auth.service.ts`, `auth.dto.ts`, `auth.module.ts`는 모두 빈 파일이며, `app.module.ts`에도 등록되어 있지 않습니다. 아래는 프론트엔드 `client/src/api/auth.ts`에 이미 작성된 **클라이언트 기준 설계안**이며, 실제 호출 시 404가 발생합니다. 백엔드 구현 시 이 문서를 실제 스펙으로 갱신해야 합니다. 표기 규칙은 [README](./README.md#표기-규칙) 참고.
 
 다른 도메인 API와 달리 모든 응답이 `{ success, message, data }` 래퍼를 사용하도록 설계되어 있습니다(다른 엔드포인트는 결과를 그대로 반환).
 

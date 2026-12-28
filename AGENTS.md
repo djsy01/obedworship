@@ -4,7 +4,7 @@
 
 - `client/src/` contains the Vue 3 and TypeScript frontend. Put pages in `views/`, reusable UI in `components/`, shared Vue logic in `composables/`, and API calls in `api/`. Use `assets/` for imported media and `client/public/` for files served by URL.
 - `server/app.js` mounts the production Express routes. Domain handlers live in `server/routes/` and share the MySQL pool in `server/config/db.js`.
-- `api/` holds endpoint specifications based on the optional local NestJS implementation in `test-server/`. Check production behavior against the Express handler and its client caller. Consult `database/MySQL.md` for table definitions.
+- `api/` holds endpoint specifications written against a temporary NestJS implementation that has since been deleted. Treat them as design references and check production behavior against the Express handler and its client caller. Consult `database/MySQL.md` for table definitions.
 
 ## Local Development and Build
 
