@@ -1,5 +1,5 @@
 const router = require('express').Router();
-const rateLimit = require('express-rate-limit');
+const { rateLimit } = require('express-rate-limit');
 const { apiLimiter } = require('../security/rate-limit');
 const { identify, signedIn } = require('../security/access');
 const { one } = require('../utils/sql');
