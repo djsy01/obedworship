@@ -10,6 +10,7 @@ app.set('trust proxy', 1);
 app.use((req, res, next) => {
     res.set('X-Content-Type-Options', 'nosniff');
     res.set('Referrer-Policy', 'no-referrer');
+    res.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
     next();
 });
 const origins = (process.env.CORS_ORIGIN || 'http://localhost:5173').split(',').map(s => s.trim());
