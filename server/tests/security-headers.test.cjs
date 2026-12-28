@@ -13,6 +13,7 @@ test('API sets security headers on successful and missing routes', async t => {
             assert.equal(response.headers.has('x-powered-by'), false);
             assert.equal(response.headers.get('x-content-type-options'), 'nosniff');
             assert.equal(response.headers.get('referrer-policy'), 'no-referrer');
+            assert.equal(response.headers.get('strict-transport-security'), 'max-age=31536000; includeSubDomains');
         });
     }
 });
