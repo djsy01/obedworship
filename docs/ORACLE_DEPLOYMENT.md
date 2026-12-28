@@ -4,7 +4,7 @@
 
 ## 📋 배경
 
-기존에는 Railway MySQL + Google Cloud Storage(GCS) 조합을 썼으나, 오라클 클라우드(OCI) 컴퓨트 인스턴스로 MySQL과 업로드 파일을 이관했다. 초기 이관과 스키마 검증에는 `test-server/`를 사용했다. 운영 백엔드 배포 대상은 Node.js에서 실행하는 `server/app.js`다.
+기존에는 Railway MySQL + Google Cloud Storage(GCS) 조합을 썼으나, 오라클 클라우드(OCI) 컴퓨트 인스턴스로 MySQL과 업로드 파일을 이관했다. 초기 이관과 스키마 검증에는 `test-server/`를 사용했다(임시 NestJS 구현체, 2026-12-28 삭제). 운영 백엔드 배포 대상은 Node.js에서 실행하는 `server/app.js`다.
 
 ## 🖥️ 인스턴스 스펙 및 기본 세팅
 

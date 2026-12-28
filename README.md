@@ -86,11 +86,11 @@
 
 ### ⚠️ 백엔드 관련 참고사항
 
-- **운영 백엔드는 Node.js로 `server/app.js`를 실행합니다.** Express, `mysql2`, `bcrypt`, `jsonwebtoken`을 사용합니다. `test-server/`(NestJS)는 인호가 API 명세 검증용으로 만든 별도 구현체이며 배포 대상이 아닙니다.
+- **운영 백엔드는 Node.js로 `server/app.js`를 실행합니다.** Express, `mysql2`, `bcrypt`, `jsonwebtoken`을 사용합니다.
 - DB는 기존 Railway MySQL에서 Oracle Cloud 인스턴스의 자체 호스팅 MySQL로 이전했습니다. 데이터(멤버/집회기록 등)와 업로드 파일 실물 모두 이관 완료했습니다. `server/`도 같은 DB(`obedworship`)에 연결하면 됩니다 — 자세한 내용은 [docs/ORACLE_DEPLOYMENT.md](./docs/ORACLE_DEPLOYMENT.md) 참고.
 - 운영 백엔드는 업로드 파일을 MySQL의 `files` 테이블에 저장하고 `/files/:id`로 제공합니다.
-- `test-server/`, `server/.env`는 `.gitignore`에 등록돼 있어 이 저장소에는 커밋되지 않습니다.
-- `test-server`의 ORM은 Prisma, `server/`는 `mysql2` raw query를 사용합니다.
+- `server/.env`는 `.gitignore`에 등록돼 있어 이 저장소에는 커밋되지 않습니다.
+- `server/`는 ORM 없이 `mysql2` raw query를 사용합니다.
 
 ---
 
@@ -163,21 +163,10 @@ npm test                  # 빌드, 변경 파일 60줄 제한, Vue 타입 검�
 npm --prefix server test  # 권한·파일 테스트 (MySQL 통합 테스트는 OBED_TEST_DB_PORT 필요)
 ```
 
-#### (참고) test-server — 인호 개인 테스트용, 배포 대상 아님
-
-```bash
-cd test-server
-npm install
-npx prisma generate
-npm run start:dev
-```
-
-> `test-server/`는 git에 커밋되지 않는 폴더입니다(`.gitignore`). 로컬에 없다면 인호에게 요청하세요.
-
 ### Database
 
 - Oracle Cloud 인스턴스에 자체 호스팅한 MySQL 사용
-- `server/`는 `DB_HOST`/`DB_USER`/`DB_PASS`/`DB_NAME`/`DB_PORT` 및 선택 항목 `DB_SOCKET`을 사용하고, `test-server`는 `DATABASE_URL` 환경변수로 접속
+- `server/`는 `DB_HOST`/`DB_USER`/`DB_PASS`/`DB_NAME`/`DB_PORT` 및 선택 항목 `DB_SOCKET`을 사용
 - 선택 항목인 `DB_SOCKET`에 경로(예: `/var/run/mysqld/mysqld.sock`)를 지정하면 서버는 `DB_HOST`와 `DB_PORT` 대신 유닉스 소켓으로 접속해 MySQL 재시작 후 인증 실패를 방지합니다.
 - 로컬 개발 시 SSH 터널링 필요: [docs/ORACLE_DEPLOYMENT.md](./docs/ORACLE_DEPLOYMENT.md) 참고
 
