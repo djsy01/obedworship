@@ -14,9 +14,9 @@
     "lint": "eslint \"src/**/*.{ts,vue,js}\""
   },
   "dependencies": {
-    "axios": "^1.22.0",
+    "axios": "^1.23.0",
     "vue": "^3.5.48",
-    "vue-router": "^5.7.6"
+    "vue-router": "^5.7.7"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -26,10 +26,10 @@
     "eslint-plugin-vue": "^10.14.0",
     "globals": "^17.15.1",
     "typescript": "6.0.3",
-    "typescript-eslint": "^8.77.0",
-    "vite": "^8.4.5",
+    "typescript-eslint": "^8.79.0",
+    "vite": "^8.4.6",
     "vite-plugin-vue-devtools": "^8.2.1",
     "vue-eslint-parser": "^10.5.1",
-    "vue-tsc": "3.4.4"
+    "vue-tsc": "3.4.5"
   }
 }
