@@ -21,8 +21,8 @@
     "jsonwebtoken": "^9.0.3",
     "multer": "^2.2.0",
     "mysql2": "^3.27.0",
-    "resend": "^6.50.1",
-    "sax": "2.0.0"
+    "resend": "^6.51.2",
+    "sax": "2.0.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
